@@ -1,5 +1,6 @@
 fx_version 'cerulean'
 game 'gta5'
+author 'Swecih'
 
 description 'Wonev Shops - QBCore / ESX Legacy / Qbox'
 version '2.0.0'

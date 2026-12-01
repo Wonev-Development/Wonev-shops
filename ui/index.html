@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wonev Market | FiveM NUI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="market-ui" data-i18n-aria-label="market_aria" aria-label="Wonev Market ürün menüsü">
+    <header class="market-header">
+      <div class="brand-lockup">
+        <img class="brand-logo" src="assets/wonev-logo.webp" alt="Wonev logosu" />
+        <div class="brand-type">
+          <span class="brand-overline">LOS SANTOS STORES</span>
+          <strong>WONEV <em>MARKET</em></strong>
+          <span class="brand-subtitle" data-i18n="brand_subtitle">Hızlı alışveriş • kompakt görünüm</span>
+        </div>
+      </div>
+      <button class="close-button" type="button" data-i18n-aria-label="close_market" aria-label="Menüyü kapat">&times;</button>
+    </header>
+
+    <div class="market-body">
+
+      <div class="items-header">
+        <div>
+          <h1 data-i18n="market_title">Market Ürünleri</h1>
+          <p data-i18n="market_description">İhtiyacın olanı seç, sepetine ekle.</p>
+        </div>
+        <span class="item-count">0 ÜRÜN</span>
+      </div>
+
+      <section class="products" data-i18n-aria-label="products_aria" aria-label="Satılık ürünler">
+      </section>
+    </div>
+
+    <footer class="market-footer">
+      <span class="footer-line"></span>
+      <span class="footer-mark">V</span>
+      <span class="footer-line"></span>
+    </footer>
+  </main>
+
+  
+  <main class="checkout-ui" data-i18n-aria-label="checkout_aria" aria-label="Wonev Market ödeme menüsü">
+    <header class="checkout-header">
+      <div class="checkout-heading">
+        <img src="assets/wonev-logo.webp" class="checkout-logo" alt="Wonev logosu" />
+        <div>
+          <span class="checkout-eyebrow" data-i18n="checkout_eyebrow">WONEV MARKET / KASA</span>
+          <h1 data-i18n="checkout_title">Ödeme Noktası</h1>
+          <p data-i18n="checkout_description">Sepetini kontrol et ve ödeme yöntemini seç.</p>
+        </div>
+      </div>
+      <button class="checkout-close-button" type="button" data-i18n-aria-label="close_checkout" aria-label="Ödeme ekranını kapat">&times;</button>
+    </header>
+
+    <section class="checkout-content">
+      <div class="checkout-section-heading">
+        <div class="checkout-section-title"><span class="checkout-step">01</span> <span data-i18n="cart_summary">Sepet Özeti</span></div>
+        <span class="receipt-count">0 ÜRÜN</span>
+      </div>
+      <div class="receipt-items" aria-live="polite"></div>
+      <div class="checkout-subtotal">
+        <span data-i18n="checkout_total_label">Toplam ödeme</span>
+        <strong class="checkout-total">$0</strong>
+      </div>
+
+      <div class="checkout-section-heading payment-heading">
+        <div class="checkout-section-title"><span class="checkout-step">02</span> <span data-i18n="payment_method">Ödeme Yöntemi</span></div>
+      </div>
+      <div class="payment-options" role="group" data-i18n-aria-label="payment_method_aria" aria-label="Ödeme yöntemi">
+        <button class="payment-option selected" type="button" data-payment="bank" aria-pressed="true">
+          <span class="payment-check" aria-hidden="true">✓</span>
+          <span class="payment-illustration payment-illustration-card" aria-hidden="true">
+            <span class="bank-card-chip"></span>
+            <span class="bank-card-number">••••  ••••</span>
+          </span>
+          <span class="payment-info"><strong data-i18n="bank_card">Banka Kartı</strong><small data-i18n="bank_balance_label">Banka bakiyesi</small><b class="bank-balance">—</b></span>
+        </button>
+        <button class="payment-option" type="button" data-payment="cash" aria-pressed="false">
+          <span class="payment-check" aria-hidden="true">✓</span>
+          <span class="payment-illustration payment-illustration-cash" aria-hidden="true">
+            <svg viewBox="0 0 80 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="9" y="13" width="61" height="37" rx="5" fill="#26543b" stroke="#8ac69d" stroke-width="1.5" />
+              <rect x="5" y="8" width="61" height="37" rx="5" fill="#387a52" stroke="#a9e2b8" stroke-width="1.5" />
+              <rect x="12" y="15" width="47" height="23" rx="3" stroke="#bedfc0" stroke-width="1.2" stroke-dasharray="3 3" />
+              <circle cx="35.5" cy="26.5" r="9" fill="#c6e1a0" fill-opacity=".3" stroke="#c6e1a0" />
+              <path d="M32 23.5h5m-2.5-3v12m-3-3h6" stroke="#d9edb4" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="payment-info"><strong data-i18n="cash">Nakit</strong><small data-i18n="cash_balance_label">Cüzdan bakiyesi</small><b class="cash-balance">—</b></span>
+        </button>
+      </div>
+
+      <p class="checkout-message" role="status" aria-live="polite"></p>
+      <button class="checkout-confirm" type="button" data-i18n="confirm_checkout" disabled>Ödemeyi Onayla</button>
+      <p class="checkout-security" data-i18n="checkout_security">Tutar ve ürünler sunucu tarafından doğrulanır.</p>
+    </section>
+  </main>
+
+  
+  <div id="world-prompt" class="world-prompt" aria-hidden="true">
+    <div class="world-prompt-row">
+      <span class="world-prompt-key">E</span>
+      <span class="world-prompt-label" data-i18n="prompt_products">Ürünleri İncele</span>
+    </div>
+    <div class="world-prompt-row world-prompt-secondary" hidden>
+      <span class="world-prompt-key">G</span>
+      <span class="world-prompt-secondary-label" data-i18n="prompt_counter_products">Kasa Önü Ürünleri</span>
+    </div>
+  </div>
+
+  <aside class="wonev-notify" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <div class="notify-icon" aria-hidden="true">!</div>
+    <div class="notify-copy">
+      <div class="notify-heading" data-i18n="notification_heading">Bildirim</div>
+      <p class="notify-message"></p>
+    </div>
+    <div class="notify-progress"></div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

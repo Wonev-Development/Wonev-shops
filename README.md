@@ -275,3 +275,109 @@ These are minimal examples, **not complete framework recipes**. Keep each depend
 - This README is intended for the **multi-framework `v2.0.0` archive**, not for the QBCore-only `v1.1.0` package.
 - Framework/inventory compatibility described here is implemented through `server/bridge.lua`; final end-to-end testing must be performed on your own server and matching framework versions.
 - This documentation update changes only the README files and short **English** configuration comments. Gameplay, NUI, payments, and inventory logic are not otherwise modified.
+
+
+-- Wonev Shops  consumables example (reference only)
+-- Replace ONLY the Config.Consumables section if you deliberately want a complete block.
+-- Recommended: use qb-smallresources-consumables.lua instead to preserve other item settings.
+-- math.random values are evaluated at resource start, NOT each item use.
+
+Config.Consumables = {
+    eat = {
+        ['sandwich'] = math.random(35, 54),
+        ['tosti'] = math.random(40, 50),
+        ['twerks_candy'] = math.random(35, 54),
+        ['snikkel_candy'] = math.random(40, 50),
+        ['chips'] = 20,
+        ['pringles'] = 23,
+        ['cookies'] = 18,
+        ['crackers'] = 15,
+        ['gummy'] = 16,
+        ['peanuts'] = 22,
+        ['dark_chocolate'] = 18,
+        ['wafer_bar'] = 17,
+        ['hazelnut_chocolate'] = 22,
+        ['choco_cookies'] = 17,
+        ['sandwich_chicken_club'] = 45,
+        ['sandwich_beef_cheddar'] = 50,
+        ['sandwich_tuna'] = 43,
+        ['sandwich_caprese'] = 42,
+        ['strawberry_donut'] = 22,
+        ['chocolate_donut'] = 22,
+        ['lemon_donut'] = 22,
+    },
+    drink = {
+        ['water_bottle'] = math.random(35, 54),
+        ['kurkakola'] = math.random(35, 54),
+        ['coffee'] = math.random(40, 50),
+    },
+    alcohol = {
+        ['whiskey'] = math.random(80, 90),
+        ['beer'] = math.random(30, 40),
+        ['vodka'] = math.random(20, 40),
+    },
+    custom = {
+        -- Optional cigarette example: enable only after adapting to your smoking system.
+        -- Ensure your qb-smallresources version supports Config.Consumables.custom.
+        -- ['cigarette_regular'] = {
+        --     progress = { label = 'Smoking...', time = 6000 },
+        --     animation = {
+        --         animDict = 'amb@world_human_smoking@male@male_a@base',
+        --         anim = 'base',
+        --         flags = 49
+        --     },
+        --     prop = {
+        --         model = 'prop_cs_ciggy_01',
+        --         bone = 28422,
+        --         coords = vector3(0.0, 0.0, 0.0),
+        --         rotation = vector3(0.0, 0.0, 0.0)
+        --     },
+        --     replenish = { type = false, replenish = 0, isAlcohol = false, event = false, server = false }
+        -- },
+        -- ['cigarette_gold'] = {
+        --     progress = { label = 'Smoking...', time = 6000 },
+        --     animation = {
+        --         animDict = 'amb@world_human_smoking@male@male_a@base',
+        --         anim = 'base',
+        --         flags = 49
+        --     },
+        --     prop = {
+        --         model = 'prop_cs_ciggy_01',
+        --         bone = 28422,
+        --         coords = vector3(0.0, 0.0, 0.0),
+        --         rotation = vector3(0.0, 0.0, 0.0)
+        --     },
+        --     replenish = { type = false, replenish = 0, isAlcohol = false, event = false, server = false }
+        -- },
+        -- ['cigarette_menthol'] = {
+        --     progress = { label = 'Smoking...', time = 6000 },
+        --     animation = {
+        --         animDict = 'amb@world_human_smoking@male@male_a@base',
+        --         anim = 'base',
+        --         flags = 49
+        --     },
+        --     prop = {
+        --         model = 'prop_cs_ciggy_01',
+        --         bone = 28422,
+        --         coords = vector3(0.0, 0.0, 0.0),
+        --         rotation = vector3(0.0, 0.0, 0.0)
+        --     },
+        --     replenish = { type = false, replenish = 0, isAlcohol = false, event = false, server = false }
+        -- },
+        -- ['cigarette_slim'] = {
+        --     progress = { label = 'Smoking...', time = 6000 },
+        --     animation = {
+        --         animDict = 'amb@world_human_smoking@male@male_a@base',
+        --         anim = 'base',
+        --         flags = 49
+        --     },
+        --     prop = {
+        --         model = 'prop_cs_ciggy_01',
+        --         bone = 28422,
+        --         coords = vector3(0.0, 0.0, 0.0),
+        --         rotation = vector3(0.0, 0.0, 0.0)
+        --     },
+        --     replenish = { type = false, replenish = 0, isAlcohol = false, event = false, server = false }
+        -- },
+    }
+}

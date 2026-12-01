@@ -282,102 +282,66 @@ These are minimal examples, **not complete framework recipes**. Keep each depend
 -- Recommended: use qb-smallresources-consumables.lua instead to preserve other item settings.
 -- math.random values are evaluated at resource start, NOT each item use.
 
-Config.Consumables = {
-    eat = {
-        ['sandwich'] = math.random(35, 54),
-        ['tosti'] = math.random(40, 50),
-        ['twerks_candy'] = math.random(35, 54),
-        ['snikkel_candy'] = math.random(40, 50),
-        ['chips'] = 20,
-        ['pringles'] = 23,
-        ['cookies'] = 18,
-        ['crackers'] = 15,
-        ['gummy'] = 16,
-        ['peanuts'] = 22,
-        ['dark_chocolate'] = 18,
-        ['wafer_bar'] = 17,
-        ['hazelnut_chocolate'] = 22,
-        ['choco_cookies'] = 17,
-        ['sandwich_chicken_club'] = 45,
-        ['sandwich_beef_cheddar'] = 50,
-        ['sandwich_tuna'] = 43,
-        ['sandwich_caprese'] = 42,
-        ['strawberry_donut'] = 22,
-        ['chocolate_donut'] = 22,
-        ['lemon_donut'] = 22,
-    },
-    drink = {
-        ['water_bottle'] = math.random(35, 54),
-        ['kurkakola'] = math.random(35, 54),
-        ['coffee'] = math.random(40, 50),
-    },
-    alcohol = {
-        ['whiskey'] = math.random(80, 90),
-        ['beer'] = math.random(30, 40),
-        ['vodka'] = math.random(20, 40),
-    },
-    custom = {
-        -- Optional cigarette example: enable only after adapting to your smoking system.
-        -- Ensure your qb-smallresources version supports Config.Consumables.custom.
-        -- ['cigarette_regular'] = {
-        --     progress = { label = 'Smoking...', time = 6000 },
-        --     animation = {
-        --         animDict = 'amb@world_human_smoking@male@male_a@base',
-        --         anim = 'base',
-        --         flags = 49
-        --     },
-        --     prop = {
-        --         model = 'prop_cs_ciggy_01',
-        --         bone = 28422,
-        --         coords = vector3(0.0, 0.0, 0.0),
-        --         rotation = vector3(0.0, 0.0, 0.0)
-        --     },
-        --     replenish = { type = false, replenish = 0, isAlcohol = false, event = false, server = false }
-        -- },
-        -- ['cigarette_gold'] = {
-        --     progress = { label = 'Smoking...', time = 6000 },
-        --     animation = {
-        --         animDict = 'amb@world_human_smoking@male@male_a@base',
-        --         anim = 'base',
-        --         flags = 49
-        --     },
-        --     prop = {
-        --         model = 'prop_cs_ciggy_01',
-        --         bone = 28422,
-        --         coords = vector3(0.0, 0.0, 0.0),
-        --         rotation = vector3(0.0, 0.0, 0.0)
-        --     },
-        --     replenish = { type = false, replenish = 0, isAlcohol = false, event = false, server = false }
-        -- },
-        -- ['cigarette_menthol'] = {
-        --     progress = { label = 'Smoking...', time = 6000 },
-        --     animation = {
-        --         animDict = 'amb@world_human_smoking@male@male_a@base',
-        --         anim = 'base',
-        --         flags = 49
-        --     },
-        --     prop = {
-        --         model = 'prop_cs_ciggy_01',
-        --         bone = 28422,
-        --         coords = vector3(0.0, 0.0, 0.0),
-        --         rotation = vector3(0.0, 0.0, 0.0)
-        --     },
-        --     replenish = { type = false, replenish = 0, isAlcohol = false, event = false, server = false }
-        -- },
-        -- ['cigarette_slim'] = {
-        --     progress = { label = 'Smoking...', time = 6000 },
-        --     animation = {
-        --         animDict = 'amb@world_human_smoking@male@male_a@base',
-        --         anim = 'base',
-        --         flags = 49
-        --     },
-        --     prop = {
-        --         model = 'prop_cs_ciggy_01',
-        --         bone = 28422,
-        --         coords = vector3(0.0, 0.0, 0.0),
-        --         rotation = vector3(0.0, 0.0, 0.0)
-        --     },
-        --     replenish = { type = false, replenish = 0, isAlcohol = false, event = false, server = false }
-        -- },
-    }
+local WonevUseCustomModels = false
+
+Config.Consumables.custom = Config.Consumables.custom or {}
+Config.Consumables.eat = Config.Consumables.eat or {}
+
+local foods = {
+    ['chips'] = { label = 'Cips', gta = 'prop_cs_crisps_01', custom = 'wonev_chips', group = 'packet', hunger = 16, ms = 4500 },
+    ['pringles'] = { label = 'Pringles', gta = 'prop_ld_snack_01', custom = 'wonev_pringles', group = 'packet', hunger = 20, ms = 4500 },
+    ['cookies'] = { label = 'Cookies', gta = 'prop_choc_pq', custom = 'wonev_cookies', group = 'chocolate', hunger = 16, ms = 4000 },
+    ['crackers'] = { label = 'Kraker', gta = 'prop_ld_snack_01', custom = 'wonev_crackers', group = 'packet', hunger = 13, ms = 4000 },
+    ['gummy'] = { label = 'Jelibon', gta = 'prop_choc_pq', custom = 'wonev_gummy', group = 'packet', hunger = 12, ms = 4000 },
+    ['peanuts'] = { label = 'Tuzlu Fistik', gta = 'prop_cs_crisps_01', custom = 'wonev_peanuts', group = 'packet', hunger = 20, ms = 4000 },
+    ['strawberry_donut'] = { label = 'Cilekli Donut', gta = 'prop_amb_donut', custom = 'wonev_strawberry_donut', group = 'donut', hunger = 18, ms = 5000 },
+    ['chocolate_donut'] = { label = 'Cikolatali Donut', gta = 'prop_donut_02', custom = 'wonev_chocolate_donut', group = 'donut', hunger = 20, ms = 5000 },
+    ['lemon_donut'] = { label = 'Limonlu Donut', gta = 'prop_amb_donut', custom = 'wonev_lemon_donut', group = 'donut', hunger = 18, ms = 5000 },
+    ['tosti'] = { label = 'Tost', gta = 'prop_sandwich_01', custom = 'wonev_tosti', group = 'sandwich', hunger = 30, ms = 6000 },
+    ['sandwich'] = { label = 'Sandvic', gta = 'prop_sandwich_01', custom = 'wonev_sandwich', group = 'sandwich', hunger = 30, ms = 6000 },
+    ['sandwich_chicken_club'] = { label = 'Tavuklu Club Sandvic', gta = 'prop_sandwich_01', custom = 'wonev_sandwich_chicken_club', group = 'sandwich', hunger = 38, ms = 6500 },
+    ['sandwich_beef_cheddar'] = { label = 'Etli Cheddar Sandvic', gta = 'prop_sandwich_01', custom = 'wonev_sandwich_beef_cheddar', group = 'sandwich', hunger = 42, ms = 6500 },
+    ['sandwich_tuna'] = { label = 'Ton Balikli Sandvic', gta = 'prop_sandwich_01', custom = 'wonev_sandwich_tuna', group = 'sandwich', hunger = 36, ms = 6000 },
+    ['sandwich_caprese'] = { label = 'Caprese Sandvic', gta = 'prop_sandwich_01', custom = 'wonev_sandwich_caprese', group = 'sandwich', hunger = 35, ms = 6000 },
+    ['twerks_candy'] = { label = 'Twerks', gta = 'prop_choc_ego', custom = 'wonev_twerks_candy', group = 'chocolate', hunger = 16, ms = 4000 },
+    ['snikkel_candy'] = { label = 'Snikkel', gta = 'prop_choc_meto', custom = 'wonev_snikkel_candy', group = 'chocolate', hunger = 17, ms = 4000 },
+    ['dark_chocolate'] = { label = 'Bitter Cikolata', gta = 'prop_choc_meto', custom = 'wonev_dark_chocolate', group = 'chocolate', hunger = 15, ms = 4500 },
+    ['wafer_bar'] = { label = 'Gofret', gta = 'prop_choc_ego', custom = 'wonev_wafer_bar', group = 'chocolate', hunger = 16, ms = 4500 },
+    ['hazelnut_chocolate'] = { label = 'Findikli Cikolata', gta = 'prop_choc_meto', custom = 'wonev_hazelnut_chocolate', group = 'chocolate', hunger = 19, ms = 4500 },
+    ['choco_cookies'] = { label = 'Cikolatali Kurabiye', gta = 'prop_choc_pq', custom = 'wonev_choco_cookies', group = 'chocolate', hunger = 18, ms = 4500 },
 }
+
+local placement = {
+    packet    = { bone = 60309, coords = vector3(0.03, 0.00, -0.03), rotation = vector3(0.0, 0.0, 45.0) },
+    chocolate = { bone = 18905, coords = vector3(0.10, 0.03, 0.01), rotation = vector3(-15.0, 15.0, 15.0) },
+    donut     = { bone = 18905, coords = vector3(0.12, 0.04, 0.01), rotation = vector3(-30.0, 5.0, 60.0) },
+    sandwich  = { bone = 18905, coords = vector3(0.12, 0.04, 0.01), rotation = vector3(-35.0, 15.0, 60.0) },
+}
+
+for itemName, food in pairs(foods) do
+    -- Ayni item hem eat hem custom olmasin.
+    Config.Consumables.eat[itemName] = nil
+
+    local hand = placement[food.group]
+    Config.Consumables.custom[itemName] = {
+        progress = { label = food.label .. ' yeniyor...', time = food.ms },
+        animation = {
+            animDict = 'mp_player_inteat@burger',
+            anim = 'mp_player_int_eat_burger',
+            flags = 49
+        },
+        prop = {
+            model = WonevUseCustomModels and food.custom or food.gta,
+            bone = hand.bone,
+            coords = hand.coords,
+            rotation = hand.rotation
+        },
+        replenish = {
+            type = 'Hunger',
+            replenish = food.hunger,
+            isAlcohol = false,
+            event = false,
+            server = false
+        }
+    }
+end
